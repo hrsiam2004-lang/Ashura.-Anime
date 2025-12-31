@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anime Finder - Dub, Sub, and Downloads</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f0f0f0; font-family: Arial, sans-serif; }
+        .anime-card { margin: 10px; padding: 15px; border: 1px solid #ddd; border-radius: 8px; background: white; }
+        .download-btn { background-color: #007bff; color: white; border: none; padding: 5px 10px; border-radius: 4px; }
+    </style>
+</head>
+<body>
+    <div class="container mt-4">
+        <h1 class="text-center">Anime Finder</h1>
+        <p class="text-center">Find dubbed and subtitled anime, and download legally!</p>
+        
+        <!-- Search and Filters -->
+        <div class="row mb-4">
+            <div class="col-md-6">
+                <input type="text" id="search" class="form-control" placeholder="Search for anime (e.g., Naruto)">
+            </div>
+            <div class="col-md-3">
+                <select id="type" class="form-select">
+                    <option value="">All Types</option>
+                    <option value="dub">Dubbed</option>
+                    <option value="sub">Subtitled</option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <button id="search-btn" class="btn btn-primary w-100">Search</button>
+            </div>
+        </div>
+        
+        <!-- Results Container -->
+        <div id="results" class="row">
+            <!-- Dummy anime cards will be populated here -->
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Dummy anime data (in a real site, fetch from an API like MyAnimeList or a database)
+        const animeData = [
+            { title: "Naruto", type: "dub", description: "A ninja adventure.", downloadLink: "#" },
+            { title: "Attack on Titan", type: "sub", description: "Fight against titans.", downloadLink: "#" },
+            { title: "One Piece", type: "dub", description: "Pirate treasure hunt.", downloadLink: "#" },
+            { title: "Death Note", type: "sub", description: "Mind games with a notebook.", downloadLink: "#" }
+        ];
+
+        // Function to display results
+        function displayResults(filteredData) {
+            $('#results').empty();
+            filteredData.forEach(anime => {
+                const card = `
+                    <div class="col-md-6 anime-card">
+                        <h5>${anime.title} (${anime.type.toUpperCase()})</h5>
+                        <p>${anime.description}</p>
+                        <button class="download-btn" onclick="alert('Download link: ${anime.downloadLink} (Use legal sources!)')">Download</button>
+                    </div>
+                `;
+                $('#results').append(card);
+            });
+        }
+
+        // Initial display
+        displayResults(animeData);
+
+        // Search functionality
+        $('#search-btn').click(function() {
+            const query = $('#search').val().toLowerCase();
+            const type = $('#type').val();
+            const filtered = animeData.filter(anime => 
+                anime.title.toLowerCase().includes(query) && (type === '' || anime.type === type)
+            );
+            displayResults(filtered);
+        });
+    </script>
+</body>
+</html>
